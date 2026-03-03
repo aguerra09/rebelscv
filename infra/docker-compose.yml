@@ -1,0 +1,34 @@
+services:
+  client:
+    image: ghcr.io/aguerra09/augmentcv/client:production
+    restart: always
+    environment:
+     - API=https://api.augmentcv.com/
+    ports:
+     - "127.0.0.1:10600:80"
+
+  api:
+    image: ghcr.io/aguerra09/augmentcv/api:production
+    restart: always
+    environment:
+     - ALLOWED_ORIGINS=https://augmentcv.com
+     - DUMP_TOKEN=___PUT_DUMP_TOKEN_HERE___
+     - MONGO_URI=mongodb://mongo/augmentcv
+     - SERVER=http://server/
+    ports:
+     - "127.0.0.1:10601:80"
+
+  server:
+    image: ghcr.io/aguerra09/augmentcv/server:production
+    restart: always
+    environment:
+     - ALLOWED_ORIGINS=https://augmentcv.com
+     - OPENAI_API_KEY=___PUT_OPENAI_KEY_HERE___
+
+  mongo:
+    image: mongo:8
+    restart: always
+    volumes:
+     - "./volumes/config:/data/configdb"
+     - "./volumes/data:/data/db"
+     - "./volumes/backup:/data/backup"

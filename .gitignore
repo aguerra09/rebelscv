@@ -1,0 +1,8 @@
+.env
+.idea/
+/venv/
+/inputs/
+/api/dist
+/api/node_modules
+/client/dist
+/client/node_modules

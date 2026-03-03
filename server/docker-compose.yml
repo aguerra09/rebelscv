@@ -1,0 +1,8 @@
+services:
+  server:
+    image: augmentcv
+    build: .
+    environment:
+     - OPENAI_API_KEY=${OPENAI_API_KEY:?Set OPENAI_API_KEY in .env}
+    ports:
+     - "127.0.0.1:8082:80"
